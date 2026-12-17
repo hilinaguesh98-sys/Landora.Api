@@ -18,6 +18,8 @@ public sealed class TripPlansController : ControllerBase
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(TripPlanDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> GetOne(int id)
     {
         var tripPlan = _tripPlanService.GetById(id);
@@ -25,8 +27,12 @@ public sealed class TripPlansController : ControllerBase
     }
 
     [HttpPost]
+    [Consumes("application/json")]
     [ProducesResponseType(typeof(TripPlanDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
+    [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> Create(CreateTripPlanRequest request)
     {
         var tripPlan = _tripPlanService.Create(request);

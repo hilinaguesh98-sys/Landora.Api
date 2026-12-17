@@ -18,6 +18,8 @@ public sealed class DestinationsController : ControllerBase
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<DestinationDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public ActionResult<IReadOnlyList<DestinationDto>> Search([FromQuery] DestinationQuery query)
     {
         return Ok(_destinationService.Search(query));
@@ -26,6 +28,8 @@ public sealed class DestinationsController : ControllerBase
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(DestinationDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public ActionResult<DestinationDto> GetOne(int id)
     {
         var destination = _destinationService.GetById(id);
