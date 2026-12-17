@@ -9,25 +9,40 @@ public sealed class TripPlanService : ITripPlanService
     private static readonly ConcurrentDictionary<int, TripPlan> TripPlans = new();
     private static int _nextId;
     private readonly IDestinationService _destinationService;
+    private readonly ILogger<TripPlanService> _logger;
 
-    public TripPlanService(IDestinationService destinationService)
+    public TripPlanService(
+        IDestinationService destinationService,
+        ILogger<TripPlanService> logger)
     {
         _destinationService = destinationService;
+        _logger = logger;
     }
 
     public Result<TripPlan> Create(CreateTripPlanRequest request)
     {
+        _logger.LogDebug(
+            "Creating trip plan {TripPlanName} with {DestinationCount} destinations",
+            request.Name,
+            request.DestinationIds.Count);
+
         var destinations = new List<DestinationDto>();
         foreach (var destinationId in request.DestinationIds.Distinct())
         {
             var destination = _destinationService.GetById(destinationId);
             if (destination is null)
             {
+                _logger.LogWarning(
+                    "Trip plan rejected because destination {DestinationId} was not found",
+                    destinationId);
                 return Result<TripPlan>.Failure(Error.DestinationNotFound(destinationId));
             }
 
             if (!destination.IsAvailable)
             {
+                _logger.LogWarning(
+                    "Trip plan rejected because destination {DestinationId} is unavailable",
+                    destinationId);
                 return Result<TripPlan>.Failure(Error.DestinationUnavailable(destinationId));
             }
 
@@ -36,6 +51,9 @@ public sealed class TripPlanService : ITripPlanService
 
         if (!IsValidAmount(request.BudgetETB))
         {
+            _logger.LogWarning(
+                "Trip plan rejected because budget {BudgetETB} is invalid",
+                request.BudgetETB);
             return Result<TripPlan>.Failure(
                 Error.AmountInvalid("BudgetETB must be positive and have no more than two decimal places."));
         }
@@ -43,6 +61,10 @@ public sealed class TripPlanService : ITripPlanService
         var entryFeeTotal = destinations.Sum(destination => destination.EntryFeeETB ?? 0m);
         if (request.BudgetETB < entryFeeTotal)
         {
+            _logger.LogWarning(
+                "Trip plan rejected because budget {BudgetETB} is below known entry fees {EntryFeeTotalETB}",
+                request.BudgetETB,
+                entryFeeTotal);
             return Result<TripPlan>.Failure(
                 Error.AmountInvalid("BudgetETB must cover the selected destinations' known entry fees."));
         }
@@ -60,11 +82,24 @@ public sealed class TripPlanService : ITripPlanService
         };
 
         TripPlans[tripPlan.Id] = tripPlan;
+        _logger.LogInformation(
+            "Created trip plan {TripPlanId} with {DestinationCount} destinations",
+            tripPlan.Id,
+            tripPlan.DestinationIds.Count);
         return Result<TripPlan>.Success(tripPlan);
     }
 
-    public TripPlanDto? GetById(int id) =>
-        TripPlans.TryGetValue(id, out var tripPlan) ? tripPlan.ToDto() : null;
+    public TripPlanDto? GetById(int id)
+    {
+        if (!TripPlans.TryGetValue(id, out var tripPlan))
+        {
+            _logger.LogDebug("Trip plan {TripPlanId} was not found", id);
+            return null;
+        }
+
+        _logger.LogDebug("Retrieved trip plan {TripPlanId}", id);
+        return tripPlan.ToDto();
+    }
 
     private static bool IsValidAmount(decimal amount)
     {

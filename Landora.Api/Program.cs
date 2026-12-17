@@ -1,8 +1,11 @@
+using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Landora.Api.Documentation;
 using Landora.Api.Filters;
 using Landora.Api.Middleware;
 using Landora.Api.Services;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +20,19 @@ builder.Services
     })
     .AddMvcOptions(options => options.Filters.AddService<AuditActionFilter>());
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Landora API",
+        Version = "v1"
+    });
+    options.AddServer(new OpenApiServer { Url = "http://localhost:5120" });
+    options.IncludeXmlComments(Path.Combine(
+        AppContext.BaseDirectory,
+        $"{Assembly.GetExecutingAssembly().GetName().Name}.xml"));
+    options.OperationFilter<CreateTripPlanExampleOperationFilter>();
+});
 builder.Services.AddScoped<AuditActionFilter>();
 builder.Services.AddScoped<IDestinationService, DestinationService>();
 builder.Services.AddScoped<ITripPlanService, TripPlanService>();

@@ -16,11 +16,17 @@ public sealed class TripPlansController : ControllerBase
         _tripPlanService = tripPlanService;
     }
 
+    /// <summary>Get one trip plan by its integer identifier.</summary>
+    /// <param name="id">The trip-plan identifier.</param>
+    /// <response code="200">Returns the requested trip plan.</response>
+    /// <response code="404">No trip plan exists with the supplied identifier.</response>
+    /// <response code="405">The HTTP method is not supported for this route.</response>
+    /// <response code="500">An unexpected server error occurred.</response>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(TripPlanDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> GetOne(int id)
     {
         var tripPlan = _tripPlanService.GetById(id);
@@ -29,6 +35,15 @@ public sealed class TripPlansController : ControllerBase
             : Ok(tripPlan);
     }
 
+    /// <summary>Create a trip plan for the selected available destinations.</summary>
+    /// <param name="request">The trip-plan details, including visitor contact and ETB budget.</param>
+    /// <response code="201">Creates the trip plan and returns its location.</response>
+    /// <response code="400">The request is invalid or the budget cannot cover known entry fees.</response>
+    /// <response code="404">A selected destination does not exist.</response>
+    /// <response code="405">The HTTP method is not supported for this route.</response>
+    /// <response code="409">A selected destination is unavailable for trip planning.</response>
+    /// <response code="415">The request body must use application/json.</response>
+    /// <response code="500">An unexpected server error occurred.</response>
     [HttpPost]
     [Consumes("application/json")]
     [ProducesResponseType(typeof(TripPlanDto), StatusCodes.Status201Created)]
@@ -37,7 +52,7 @@ public sealed class TripPlansController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> Create(CreateTripPlanRequest request)
     {
         var result = _tripPlanService.Create(request);

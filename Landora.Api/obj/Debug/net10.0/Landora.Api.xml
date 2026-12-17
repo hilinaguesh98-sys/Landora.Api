@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Landora.Api</name>
+    </assembly>
+    <members>
+        <member name="M:Landora.Api.Controllers.DestinationsController.Search(Landora.Api.Models.DestinationQuery)">
+            <summary>Search destinations using optional region, category, fee, and pagination filters.</summary>
+            <param name="query">Filters and pagination values for the destination search.</param>
+            <response code="200">Returns the matching destinations.</response>
+            <response code="400">One or more query values are invalid.</response>
+            <response code="405">The HTTP method is not supported for this route.</response>
+            <response code="500">An unexpected server error occurred.</response>
+        </member>
+        <member name="M:Landora.Api.Controllers.DestinationsController.GetOne(System.Int32)">
+            <summary>Get one destination by its integer identifier.</summary>
+            <param name="id">The destination identifier.</param>
+            <response code="200">Returns the requested destination.</response>
+            <response code="404">No destination exists with the supplied identifier.</response>
+            <response code="405">The HTTP method is not supported for this route.</response>
+            <response code="500">An unexpected server error occurred.</response>
+        </member>
+        <member name="M:Landora.Api.Controllers.TripPlansController.GetOne(System.Int32)">
+            <summary>Get one trip plan by its integer identifier.</summary>
+            <param name="id">The trip-plan identifier.</param>
+            <response code="200">Returns the requested trip plan.</response>
+            <response code="404">No trip plan exists with the supplied identifier.</response>
+            <response code="405">The HTTP method is not supported for this route.</response>
+            <response code="500">An unexpected server error occurred.</response>
+        </member>
+        <member name="M:Landora.Api.Controllers.TripPlansController.Create(Landora.Api.Models.CreateTripPlanRequest)">
+            <summary>Create a trip plan for the selected available destinations.</summary>
+            <param name="request">The trip-plan details, including visitor contact and ETB budget.</param>
+            <response code="201">Creates the trip plan and returns its location.</response>
+            <response code="400">The request is invalid or the budget cannot cover known entry fees.</response>
+            <response code="404">A selected destination does not exist.</response>
+            <response code="405">The HTTP method is not supported for this route.</response>
+            <response code="409">A selected destination is unavailable for trip planning.</response>
+            <response code="415">The request body must use application/json.</response>
+            <response code="500">An unexpected server error occurred.</response>
+        </member>
+        <member name="T:Landora.Api.Models.CreateTripPlanRequest">
+            <summary>Information needed to create a trip plan.</summary>
+            <example>
+            {
+              "name": "Historic North",
+              "destinationIds": [2],
+              "durationDays": 4,
+              "visitorContact": "0912345678",
+              "budgetETB": 500,
+              "notes": null
+            }
+            </example>
+        </member>
+        <member name="M:Landora.Api.Models.CreateTripPlanRequest.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32,System.String,System.Decimal,System.String)">
+            <summary>Information needed to create a trip plan.</summary>
+            <example>
+            {
+              "name": "Historic North",
+              "destinationIds": [2],
+              "durationDays": 4,
+              "visitorContact": "0912345678",
+              "budgetETB": 500,
+              "notes": null
+            }
+            </example>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

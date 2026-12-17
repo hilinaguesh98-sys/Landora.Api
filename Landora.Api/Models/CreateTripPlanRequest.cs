@@ -3,6 +3,17 @@ using Landora.Api.Validation;
 
 namespace Landora.Api.Models;
 
+/// <summary>Information needed to create a trip plan.</summary>
+/// <example>
+/// {
+///   "name": "Historic North",
+///   "destinationIds": [2],
+///   "durationDays": 4,
+///   "visitorContact": "0912345678",
+///   "budgetETB": 500,
+///   "notes": null
+/// }
+/// </example>
 public sealed record CreateTripPlanRequest(
     [param: Required(ErrorMessage = "A trip plan name is required.")]
     [param: StringLength(100, MinimumLength = 3, ErrorMessage = "The name must be between 3 and 100 characters.")]

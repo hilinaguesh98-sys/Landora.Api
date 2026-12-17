@@ -52,6 +52,17 @@ This proposed local catalogue is also in the [repository README](../README.md). 
 
 Open Swagger during development at `/swagger`.
 
+## Logging policy
+
+- `Landora.Api` logs at Debug; `Microsoft` and `Microsoft.EntityFrameworkCore` log at Warning.
+- Use structured message templates with named placeholders. Do not concatenate values into log messages.
+- Correlation IDs are carried in a logging scope so logs written by services include the request ID without depending on HTTP middleware.
+- Avoid recording personal or secret values; the MVC audit filter redacts sensitive-named fields.
+
+## API documentation
+
+XML comments describe the destination and trip-plan endpoints, and the trip-plan creation operation includes a valid request example. The generated OpenAPI document is checked in at `docs/openapi.json`; import it into Postman as an OpenAPI definition.
+
 ## Middleware and filters exercise
 
 - Correlation IDs are accepted from `X-Correlation-Id` or generated; the response echoes the ID.
