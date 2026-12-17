@@ -1,19 +1,29 @@
 @Landora.Api_HostAddress = http://localhost:5120
 
-GET {{Landora.Api_HostAddress}}/api/v1/places
+GET {{Landora.Api_HostAddress}}/api/v1/destinations
 Accept: application/json
 
 ###
 
-GET {{Landora.Api_HostAddress}}/api/v1/places?category=Natural
+GET {{Landora.Api_HostAddress}}/api/v1/destinations?region=Amhara
 Accept: application/json
 
 ###
 
-GET {{Landora.Api_HostAddress}}/api/v1/places/1
+GET {{Landora.Api_HostAddress}}/api/v1/destinations?region=Amhara&page=2&limit=2
 Accept: application/json
 
 ###
 
-GET {{Landora.Api_HostAddress}}/api/v1/places/999
+GET {{Landora.Api_HostAddress}}/api/v1/destinations?region=Tigray&page=1&limit=2
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/destinations/1
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/destinations/999
 Accept: application/json

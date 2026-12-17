@@ -33,3 +33,4 @@ C:\Users\User\Desktop\Landora\Landora.Api\obj\Debug\net10.0\ref\Landora.Api.dll
 C:\Users\User\Desktop\Landora\Landora.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\User\Desktop\Landora\Landora.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\User\Desktop\Landora\Landora.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\User\Desktop\Landora\Landora.Api\obj\Debug\net10.0\Landora.Api.sourcelink.json

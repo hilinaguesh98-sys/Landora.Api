@@ -1,4 +1,3 @@
-using Landora.Api.Options;
 using Landora.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,9 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.Configure<PlaceOptions>(
-    builder.Configuration.GetSection(PlaceOptions.SectionName));
-builder.Services.AddScoped<IPlaceService, PlaceService>();
+builder.Services.AddScoped<IDestinationService, DestinationService>();
 
 var app = builder.Build();
 
