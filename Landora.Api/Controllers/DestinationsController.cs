@@ -27,12 +27,25 @@ public sealed class DestinationsController : ControllerBase
 
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(DestinationDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public ActionResult<DestinationDto> GetOne(int id)
     {
         var destination = _destinationService.GetById(id);
-        return destination is null ? NotFound() : Ok(destination);
+        return destination is null
+            ? ToProblem(Error.DestinationNotFound(id))
+            : Ok(destination);
+    }
+
+    private ObjectResult ToProblem(Error error)
+    {
+        var result = Problem(error.Message, statusCode: error.StatusCode, title: error.Code);
+        if (result.Value is ProblemDetails problem)
+        {
+            problem.Extensions["code"] = error.Code;
+        }
+
+        return result;
     }
 }

@@ -6,4 +6,5 @@ public sealed record DestinationDto(
     string Region,
     string Category,
     string Description,
-    decimal? EntryFeeETB);
+    decimal? EntryFeeETB,
+    bool IsAvailable);

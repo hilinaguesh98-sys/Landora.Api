@@ -11,5 +11,6 @@ public static class DestinationMappingExtensions
             destination.Region,
             destination.Category,
             destination.Description,
-            destination.EntryFeeETB);
+            destination.EntryFeeETB,
+            destination.IsAvailable);
 }

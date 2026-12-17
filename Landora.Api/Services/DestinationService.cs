@@ -67,8 +67,9 @@ public sealed class DestinationService : IDestinationService
             Name = "Gheralta Rock-Hewn Churches",
             Region = "Tigray",
             Category = "Religious",
-            Description = "Historic churches set high in the sandstone cliffs of Gheralta, reached by hikes with local guides.",
-            EntryFeeETB = null
+            Description = "Historic churches set high in the sandstone cliffs of Gheralta, reached by hikes with local guides. This sample destination is currently unavailable for trip planning.",
+            EntryFeeETB = null,
+            IsAvailable = false
         },
         new Destination
         {

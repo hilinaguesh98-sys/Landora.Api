@@ -41,6 +41,9 @@ Content-Type: application/json
 {
   "name": "Historic North",
   "destinationIds": [1, 2],
+  "durationDays": 5,
+  "visitorContact": "0912345678",
+  "budgetETB": 1000,
   "notes": null
 }
 
@@ -48,3 +51,197 @@ Content-Type: application/json
 
 GET {{Landora.Api_HostAddress}}/api/v1/trip-plans/1
 Accept: application/json
+
+### Validation check 1: valid 09 number
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Valid 09 mobile",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Validation check 2: valid 07 number
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Valid 07 mobile",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0712345678",
+  "budgetETB": 500
+}
+
+### Validation check 3: valid +2519 number
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Valid +2519 mobile",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "+251912345678",
+  "budgetETB": 500
+}
+
+### Validation check 4: valid +2517 number
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Valid +2517 mobile",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "+251712345678",
+  "budgetETB": 500
+}
+
+### Validation check 5: missing name (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Validation check 6: name too long (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "This trip plan name is intentionally longer than one hundred characters so that it exceeds the allowed request length by a clear margin.",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Validation check 7: no destinations (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "No destinations",
+  "destinationIds": [],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Validation check 8: duration outside range (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Duration too long",
+  "destinationIds": [2],
+  "durationDays": 31,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Validation check 9: invalid mobile (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Invalid mobile",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0612345678",
+  "budgetETB": 500
+}
+
+### Validation check 10: zero amount (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Zero budget",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 0
+}
+
+### Validation check 11: negative amount (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Negative budget",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": -1
+}
+
+### Validation check 12: more than two decimal places (400)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Excess decimal places",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 1.239
+}
+
+### Service error: destination not found (404, DESTINATION_NOT_FOUND)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Unknown destination",
+  "destinationIds": [999],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Service error: destination unavailable (409, DESTINATION_UNAVAILABLE)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Unavailable destination",
+  "destinationIds": [7],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 500
+}
+
+### Service error: budget below known entry fees (400, AMOUNT_INVALID)
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Insufficient budget",
+  "destinationIds": [2],
+  "durationDays": 3,
+  "visitorContact": "0912345678",
+  "budgetETB": 50
+}

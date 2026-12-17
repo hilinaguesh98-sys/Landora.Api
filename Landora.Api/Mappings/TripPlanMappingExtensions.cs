@@ -9,6 +9,9 @@ public static class TripPlanMappingExtensions
             tripPlan.Id,
             tripPlan.Name,
             tripPlan.DestinationIds,
+            tripPlan.DurationDays,
+            tripPlan.VisitorContact,
+            tripPlan.BudgetETB,
             tripPlan.Status,
             tripPlan.Notes);
 }

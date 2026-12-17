@@ -4,6 +4,6 @@ namespace Landora.Api.Services;
 
 public interface ITripPlanService
 {
-    TripPlanDto Create(CreateTripPlanRequest request);
+    Result<TripPlan> Create(CreateTripPlanRequest request);
     TripPlanDto? GetById(int id);
 }

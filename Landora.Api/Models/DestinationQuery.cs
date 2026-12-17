@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Landora.Api.Validation;
 
 namespace Landora.Api.Models;
 
@@ -8,7 +9,7 @@ public sealed class DestinationQuery
     public List<string> Regions { get; set; } = [];
     public string? Category { get; set; }
 
-    [Range(typeof(decimal), "0", "10000000")]
+    [EtbAmount]
     public decimal? MaxEntryFeeEtb { get; set; }
 
     [Range(1, int.MaxValue)]
