@@ -5,12 +5,12 @@ Accept: application/json
 
 ###
 
-GET {{Landora.Api_HostAddress}}/api/v1/destinations?region=Amhara
+GET {{Landora.Api_HostAddress}}/api/v1/destinations?regions=Amhara&regions=Oromia
 Accept: application/json
 
 ###
 
-GET {{Landora.Api_HostAddress}}/api/v1/destinations?region=Amhara&page=2&limit=2
+GET {{Landora.Api_HostAddress}}/api/v1/destinations?category=Nature&maxEntryFeeEtb=200&page=1&limit=5
 Accept: application/json
 
 ###
@@ -26,4 +26,25 @@ Accept: application/json
 ###
 
 GET {{Landora.Api_HostAddress}}/api/v1/destinations/999
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/destinations/abc
+Accept: application/json
+
+###
+
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans
+Content-Type: application/json
+
+{
+  "name": "Historic North",
+  "destinationIds": [1, 2],
+  "notes": null
+}
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/trip-plans/1
 Accept: application/json

@@ -4,6 +4,6 @@ namespace Landora.Api.Services;
 
 public interface IDestinationService
 {
-    IReadOnlyList<DestinationDto> Search(string? region, int page, int limit);
+    IReadOnlyList<DestinationDto> Search(DestinationQuery query);
     DestinationDto? GetById(int id);
 }

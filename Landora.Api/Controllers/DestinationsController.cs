@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Landora.Api.Models;
 using Landora.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -19,18 +18,15 @@ public sealed class DestinationsController : ControllerBase
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<DestinationDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<IReadOnlyList<DestinationDto>> Search(
-        [FromQuery] string? region,
-        [FromQuery, Range(1, int.MaxValue)] int page = 1,
-        [FromQuery, Range(1, int.MaxValue)] int limit = 10)
+    public ActionResult<IReadOnlyList<DestinationDto>> Search([FromQuery] DestinationQuery query)
     {
-        return Ok(_destinationService.Search(region, page, limit));
+        return Ok(_destinationService.Search(query));
     }
 
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(DestinationDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<DestinationDto> GetById(int id)
+    public ActionResult<DestinationDto> GetOne(int id)
     {
         var destination = _destinationService.GetById(id);
         return destination is null ? NotFound() : Ok(destination);

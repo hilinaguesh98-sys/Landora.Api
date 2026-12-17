@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e95d3e9d177c6f031744e6177e3452e3793d4c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b666eeecfece510ce8917b3f81708c2319cb7eec")]
 [assembly: System.Reflection.AssemblyProductAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

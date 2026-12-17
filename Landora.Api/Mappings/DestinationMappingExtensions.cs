@@ -9,6 +9,7 @@ public static class DestinationMappingExtensions
             destination.Id,
             destination.Name,
             destination.Region,
+            destination.Category,
             destination.Description,
             destination.EntryFeeETB);
 }
