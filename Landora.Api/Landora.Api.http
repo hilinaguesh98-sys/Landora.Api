@@ -1,0 +1,19 @@
+@Landora.Api_HostAddress = http://localhost:5120
+
+GET {{Landora.Api_HostAddress}}/api/v1/places
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/places?category=Natural
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/places/1
+Accept: application/json
+
+###
+
+GET {{Landora.Api_HostAddress}}/api/v1/places/999
+Accept: application/json
