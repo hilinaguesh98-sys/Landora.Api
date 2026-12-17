@@ -51,3 +51,16 @@ This proposed local catalogue is also in the [repository README](../README.md). 
 | `INTERNAL_SERVER_ERROR` | 500 | An unexpected error occurred while processing the request. |
 
 Open Swagger during development at `/swagger`.
+
+## Middleware and filters exercise
+
+- Correlation IDs are accepted from `X-Correlation-Id` or generated; the response echoes the ID.
+- Request timing logs method, path, status, elapsed milliseconds, and the correlation ID. Durations above 1000 ms log at Warning; other requests log at Information.
+- The `/admin` branch requires a non-empty `X-Api-Key` header and returns 401 when it is absent. This exercise checks header presence only; it does not validate a secret and is not production authentication.
+- `AuditActionFilter` logs the controller action and its bound arguments, redacting values with sensitive property names. An action filter can inspect the selected MVC action and model-bound arguments; middleware runs earlier and has neither.
+
+To confirm correlation and timing, send a request with `X-Correlation-Id: class-check-123`; the response must contain the same header and the timing log line must include `CorrelationId: class-check-123`. Omit the header and confirm the response supplies a generated ID.
+
+To confirm the branch is scoped, request `/admin` without `X-Api-Key` and expect 401; repeat with a non-empty header and expect 200. A request to `/api/v1/destinations` should remain unaffected.
+
+The supplied authorization-order scratch branch and protected endpoint are not present in this checkout (`main` has no authentication scheme or `UseAuthentication`). The authorization-order experiment is therefore not recorded; it needs the class scratch branch or a configured test authentication scheme and protected endpoint.
