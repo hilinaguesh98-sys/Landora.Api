@@ -13,7 +13,9 @@ public sealed class AuditActionFilter : IAsyncActionFilter
         "apikey",
         "authorization",
         "contact",
+        "mobile",
         "password",
+        "phone",
         "secret",
         "token"
     ];

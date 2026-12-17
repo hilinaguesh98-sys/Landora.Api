@@ -1,11 +1,13 @@
 using Landora.Api.Mappings;
 using Landora.Api.Models;
 using Landora.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Landora.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/v1/trip-plans")]
 public sealed class TripPlansController : ControllerBase
 {
@@ -19,12 +21,14 @@ public sealed class TripPlansController : ControllerBase
     /// <summary>Get one trip plan by its integer identifier.</summary>
     /// <param name="id">The trip-plan identifier.</param>
     /// <response code="200">Returns the requested trip plan.</response>
+    /// <response code="401">An access token is required or invalid.</response>
     /// <response code="404">No trip plan exists with the supplied identifier.</response>
     /// <response code="405">The HTTP method is not supported for this route.</response>
     /// <response code="500">An unexpected server error occurred.</response>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(TripPlanDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> GetOne(int id)
@@ -40,6 +44,7 @@ public sealed class TripPlansController : ControllerBase
     /// <response code="201">Creates the trip plan and returns its location.</response>
     /// <response code="400">The request is invalid or the budget cannot cover known entry fees.</response>
     /// <response code="404">A selected destination does not exist.</response>
+    /// <response code="401">An access token is required or invalid.</response>
     /// <response code="405">The HTTP method is not supported for this route.</response>
     /// <response code="409">A selected destination is unavailable for trip planning.</response>
     /// <response code="415">The request body must use application/json.</response>
@@ -50,6 +55,7 @@ public sealed class TripPlansController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]

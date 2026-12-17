@@ -4,6 +4,20 @@
         <name>Landora.Api</name>
     </assembly>
     <members>
+        <member name="M:Landora.Api.Controllers.AuthController.Register(Landora.Api.Models.RegisterRequest)">
+            <summary>Register a visitor account using an Ethiopian mobile number.</summary>
+            <param name="request">The mobile number and password for the new visitor account.</param>
+            <response code="201">The account was created without returning its password or hash.</response>
+            <response code="400">The submitted mobile number or password is invalid.</response>
+            <response code="409">An account with that mobile number already exists.</response>
+        </member>
+        <member name="M:Landora.Api.Controllers.AuthController.Login(Landora.Api.Models.LoginRequest)">
+            <summary>Authenticate a user and issue a short-lived access token and opaque refresh token.</summary>
+            <param name="request">The user's Ethiopian mobile number and password.</param>
+            <response code="200">Returns access and refresh tokens with their expiration times.</response>
+            <response code="400">The submitted mobile number or password is invalid.</response>
+            <response code="401">The mobile number or password is incorrect.</response>
+        </member>
         <member name="M:Landora.Api.Controllers.DestinationsController.Search(Landora.Api.Models.DestinationQuery)">
             <summary>Search destinations using optional region, category, fee, and pagination filters.</summary>
             <param name="query">Filters and pagination values for the destination search.</param>
@@ -24,6 +38,7 @@
             <summary>Get one trip plan by its integer identifier.</summary>
             <param name="id">The trip-plan identifier.</param>
             <response code="200">Returns the requested trip plan.</response>
+            <response code="401">An access token is required or invalid.</response>
             <response code="404">No trip plan exists with the supplied identifier.</response>
             <response code="405">The HTTP method is not supported for this route.</response>
             <response code="500">An unexpected server error occurred.</response>
@@ -34,10 +49,17 @@
             <response code="201">Creates the trip plan and returns its location.</response>
             <response code="400">The request is invalid or the budget cannot cover known entry fees.</response>
             <response code="404">A selected destination does not exist.</response>
+            <response code="401">An access token is required or invalid.</response>
             <response code="405">The HTTP method is not supported for this route.</response>
             <response code="409">A selected destination is unavailable for trip planning.</response>
             <response code="415">The request body must use application/json.</response>
             <response code="500">An unexpected server error occurred.</response>
+        </member>
+        <member name="T:Landora.Api.Models.AuthTokenResponse">
+            <summary>Access and refresh tokens issued after successful authentication.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.AuthTokenResponse.#ctor(System.String,System.String,System.DateTimeOffset,System.String,System.DateTimeOffset)">
+            <summary>Access and refresh tokens issued after successful authentication.</summary>
         </member>
         <member name="T:Landora.Api.Models.CreateTripPlanRequest">
             <summary>Information needed to create a trip plan.</summary>
@@ -64,6 +86,24 @@
               "notes": null
             }
             </example>
+        </member>
+        <member name="T:Landora.Api.Models.LoginRequest">
+            <summary>Credentials for requesting access and refresh tokens.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.LoginRequest.#ctor(System.String,System.String)">
+            <summary>Credentials for requesting access and refresh tokens.</summary>
+        </member>
+        <member name="T:Landora.Api.Models.RegisterRequest">
+            <summary>Information for registering a visitor account.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.RegisterRequest.#ctor(System.String,System.String)">
+            <summary>Information for registering a visitor account.</summary>
+        </member>
+        <member name="T:Landora.Api.Models.UserResponse">
+            <summary>Public account fields returned by the authentication API.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.UserResponse.#ctor(System.Guid,System.String,Landora.Api.Models.UserRole)">
+            <summary>Public account fields returned by the authentication API.</summary>
         </member>
         <member name="T:Program">
             <summary>

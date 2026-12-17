@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("8bc35729-b9e8-4c9a-9f30-9077a3b4d71b")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ab11b3f981c6b924745c8b55ae7c3d6626fc395")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77ba2cc12bca5feb27ccc5ed4d7f5c02630f4f3e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Landora.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
