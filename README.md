@@ -10,8 +10,12 @@
 | `GET /api/v1/destinations/{id}` | 200/404 | 200/404 | 200/404 | 200/404 |
 | `POST /api/v1/destinations` | 401 | 403 | 201 | 201 |
 | `PUT /api/v1/destinations/{id}` | 401 | 403 | 200/404 | 200/404 |
+| `POST /api/v1/destinations/{id}/photos` | 401 | 403 | 201/400/404 | 201/400/404 |
+| `GET /api/v1/destinations/{id}/photos/{photoId}` | 200/404 | 200/404 | 200/404 | 200/404 |
 | `POST /api/v1/trip-plans` | 401 | 201/400/404/409 | 201/400/404/409 | 201/400/404/409 |
 | `GET /api/v1/trip-plans/{id}` | 401 | 200 when owner; 403 for another visitor | 200 | 200 |
+| `POST /api/v1/trip-plans/{id}/attachments` | 401 | 201/400 when owner; 403 for another visitor | 201/400/404 | 201/400/404 |
+| `GET /api/v1/trip-plans/{id}/attachments/{attachmentId}` | 401 | 200 when owner; 403 for another visitor | 200/404 | 200/404 |
 | `GET /admin` | 401 | 401 | 401 | 401 |
 
 The fallback policy requires authentication for every endpoint that does not have `[AllowAnonymous]`. Public browse endpoints explicitly use `[AllowAnonymous]` on the destination search and details actions.
@@ -40,8 +44,14 @@ The API uses nouns for resources and HTTP methods for actions. The route table a
 |---|---|---|---|---|
 | GET | `/api/v1/destinations` | List destinations with optional filters and pagination | 200 OK | 400 invalid query, 405 method not allowed, 500 unexpected server error |
 | GET | `/api/v1/destinations/{id:int}` | Get one destination by ID | 200 OK | 404 unknown ID or non-integer path segment, 405 method not allowed, 500 unexpected server error |
+| POST | `/api/v1/destinations/{id:int}/photos` | Upload a JPEG or PNG destination photo | 201 Created | 400 invalid upload, 401 unauthenticated, 403 unauthorized, 404 unknown destination |
+| GET | `/api/v1/destinations/{id:int}/photos/{photoId:guid}` | Retrieve a public destination photo | 200 OK | 404 unknown destination or photo |
 | GET | `/api/v1/trip-plans/{id:int}` | Get one trip plan by ID | 200 OK | 404 unknown ID or non-integer path segment, 405 method not allowed, 500 unexpected server error |
 | POST | `/api/v1/trip-plans` | Create a trip plan and return its URI in `Location` | 201 Created | 400 invalid request or amount, 404 destination not found, 405 method not allowed, 409 destination unavailable, 415 unsupported media type, 500 unexpected server error |
+| POST | `/api/v1/trip-plans/{id:int}/attachments` | Upload a private attachment to an authorized trip plan | 201 Created | 400 invalid upload, 401 unauthenticated, 403 unauthorized, 404 unknown trip plan |
+| GET | `/api/v1/trip-plans/{id:int}/attachments/{attachmentId:guid}` | Retrieve a private trip-plan attachment | 200 OK | 401 unauthenticated, 403 unauthorized, 404 unknown trip plan or attachment |
+
+Uploads accept JPEG and PNG files up to five mebibytes. The extension, declared media type, and file signature must agree. Files and their original-name metadata are stored outside the project folder using generated GUID names. Destination photo reads follow the existing public destination-read behavior and use a seven-day public cache; trip-plan attachment reads require trip-plan authorization and use `private, no-store`.
 
 ## Path segment review
 

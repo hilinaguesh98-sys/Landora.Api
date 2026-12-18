@@ -87,6 +87,7 @@ builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<IUserStore, InMemoryUserStore>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDestinationService, DestinationService>();
+builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
 builder.Services.AddScoped<ITripPlanService, TripPlanService>();
 
 var app = builder.Build();

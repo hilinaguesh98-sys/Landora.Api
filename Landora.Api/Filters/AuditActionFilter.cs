@@ -54,6 +54,16 @@ public sealed class AuditActionFilter : IAsyncActionFilter
             return value;
         }
 
+        if (value is CancellationToken)
+        {
+            return "[CancellationToken]";
+        }
+
+        if (value is IFormFile file)
+        {
+            return $"[File: {file.Length} bytes]";
+        }
+
         if (value is IDictionary dictionary)
         {
             var entries = new Dictionary<string, object?>();

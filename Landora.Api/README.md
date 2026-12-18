@@ -30,8 +30,14 @@ This project exposes destination search and trip-plan endpoints. See the [reposi
 |---|---|---|---|---|
 | GET | `/api/v1/destinations` | List destinations with optional filters and pagination | 200 OK | 400 invalid query, 405 method not allowed, 500 unexpected server error |
 | GET | `/api/v1/destinations/{id:int}` | Get one destination by ID | 200 OK | 404 unknown ID or non-integer path segment, 405 method not allowed, 500 unexpected server error |
+| POST | `/api/v1/destinations/{id:int}/photos` | Upload a JPEG or PNG destination photo (tourism editor or administrator) | 201 Created | 400 invalid upload, 401 unauthenticated, 403 unauthorized, 404 unknown destination |
+| GET | `/api/v1/destinations/{id:int}/photos/{photoId:guid}` | Retrieve a public destination photo | 200 OK | 404 unknown destination or photo |
 | GET | `/api/v1/trip-plans/{id:int}` | Get one trip plan by ID | 200 OK | 404 unknown ID or non-integer path segment, 405 method not allowed, 500 unexpected server error |
 | POST | `/api/v1/trip-plans` | Create a trip plan and return its URI in `Location` | 201 Created | 400 invalid request or amount, 404 destination not found, 405 method not allowed, 409 destination unavailable, 415 unsupported media type, 500 unexpected server error |
+| POST | `/api/v1/trip-plans/{id:int}/attachments` | Upload a private trip-plan attachment | 201 Created | 400 invalid upload, 401 unauthenticated, 403 not authorized for the plan, 404 unknown plan |
+| GET | `/api/v1/trip-plans/{id:int}/attachments/{attachmentId:guid}` | Retrieve a private trip-plan attachment | 200 OK | 401 unauthenticated, 403 not authorized for the plan, 404 unknown plan or attachment |
+
+Uploads accept JPEG (`.jpg`/`.jpeg`) and PNG (`.png`) files up to five mebibytes. The extension, declared media type, and file signature must agree. Files and their metadata are stored under the operating system's local application data directory, outside the project folder, with generated GUID names. Destination photo reads follow the existing public destination-read behavior and are cached publicly for seven days. Trip-plan attachment reads use the trip-plan owner authorization requirement and are marked `private, no-store`.
 
 ## Path segments and filters
 

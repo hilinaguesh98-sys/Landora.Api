@@ -3,6 +3,7 @@
 @newVisitorEmail = newvisitor@gmail.com
 @password = 1234
 @visitorTwoEmail = marie@gmail.com
+@editorEmail = admin@gmail.com
 
 ### Register a visitor
 POST {{Landora.Api_HostAddress}}/api/v1/auth/register
@@ -287,3 +288,56 @@ Content-Type: application/json
   "visitorContact": "0912345678",
   "budgetETB": 50
 }
+
+### Log in as a tourism editor for destination photo upload
+POST {{Landora.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{editorEmail}}",
+  "password": "{{password}}"
+}
+> {% client.global.set("editorToken", response.body.accessToken); %}
+
+### Upload a destination photo (replace the file path with the provided JPEG)
+POST {{Landora.Api_HostAddress}}/api/v1/destinations/1/photos
+Authorization: Bearer {{editorToken}}
+Content-Type: multipart/form-data; boundary=LandoraUpload
+
+--LandoraUpload
+Content-Disposition: form-data; name="file"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/real.jpg
+--LandoraUpload--
+> {% client.global.set("destinationPhotoId", response.body.id); %}
+
+### Read a public destination photo
+GET {{Landora.Api_HostAddress}}/api/v1/destinations/1/photos/{{destinationPhotoId}}
+
+### Log in as the trip-plan owner for private attachment upload
+POST {{Landora.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{visitorEmail}}",
+  "password": "{{password}}"
+}
+> {% client.global.set("visitorToken", response.body.accessToken); %}
+
+### Upload a private trip attachment (replace the file path with the provided PNG)
+POST {{Landora.Api_HostAddress}}/api/v1/trip-plans/1/attachments
+Authorization: Bearer {{visitorToken}}
+Content-Type: multipart/form-data; boundary=LandoraUpload
+
+--LandoraUpload
+Content-Disposition: form-data; name="file"; filename="attachment.png"
+Content-Type: image/png
+
+< ./fixtures/real.png
+--LandoraUpload--
+> {% client.global.set("attachmentId", response.body.id); %}
+
+### Read an attachment owned by the authenticated visitor
+GET {{Landora.Api_HostAddress}}/api/v1/trip-plans/1/attachments/{{attachmentId}}
+Authorization: Bearer {{visitorToken}}
