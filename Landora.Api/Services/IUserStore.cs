@@ -4,6 +4,6 @@ namespace Landora.Api.Services;
 
 public interface IUserStore
 {
-    User? FindByMobileNumber(string mobileNumber);
+    User? FindByEmail(string email);
     bool TryAdd(User user);
 }

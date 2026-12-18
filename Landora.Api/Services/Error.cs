@@ -15,8 +15,8 @@ public sealed record Error(string Code, int StatusCode, string Message)
         new("TRIP_PLAN_NOT_FOUND", 404, $"Trip plan {id} was not found.");
 
     public static Error UserAlreadyRegistered =>
-        new("USER_ALREADY_REGISTERED", 409, "An account with that mobile number is already registered.");
+        new("USER_ALREADY_REGISTERED", 409, "An account with that email address is already registered.");
 
     public static Error InvalidCredentials =>
-        new("INVALID_CREDENTIALS", 401, "The mobile number or password is incorrect.");
+        new("INVALID_CREDENTIALS", 401, "The email address or password is incorrect.");
 }

@@ -1,12 +1,14 @@
 using System.ComponentModel.DataAnnotations;
-using Landora.Api.Validation;
 
 namespace Landora.Api.Models;
 
 /// <summary>Credentials for requesting access and refresh tokens.</summary>
-public sealed record LoginRequest(
-    [param: Required(ErrorMessage = "An Ethiopian mobile number is required.")]
-    [param: EthiopianMobile]
-    string MobileNumber,
-    [param: Required(ErrorMessage = "A password is required.")]
-    string Password);
+public sealed class LoginRequest
+{
+    [Required(ErrorMessage = "An email address is required.")]
+    [EmailAddress(ErrorMessage = "A valid email address is required.")]
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "A password is required.")]
+    public string Password { get; set; } = string.Empty;
+}

@@ -10,7 +10,7 @@ public enum UserRole
 public sealed class User
 {
     public Guid Id { get; init; }
-    public required string MobileNumber { get; init; }
+    public required string Email { get; init; }
     public required string PasswordHash { get; set; }
     public UserRole Role { get; init; }
     public string? RefreshTokenHash { get; set; }

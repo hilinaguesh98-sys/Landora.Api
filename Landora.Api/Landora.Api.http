@@ -1,13 +1,15 @@
 @Landora.Api_HostAddress = http://localhost:5120
-@visitorMobile = 0911111111
+@visitorEmail = hana@gmail.com
+@newVisitorEmail = newvisitor@gmail.com
+@password = 1234
 
-### Register a visitor (provide visitorPassword through your REST Client environment)
+### Register a visitor
 POST {{Landora.Api_HostAddress}}/api/v1/auth/register
 Content-Type: application/json
 
 {
-  "mobileNumber": "0915551234",
-  "password": "{{visitorPassword}}"
+  "email": "{{newVisitorEmail}}",
+  "password": "{{password}}"
 }
 
 ### Log in as the seeded visitor
@@ -15,8 +17,8 @@ POST {{Landora.Api_HostAddress}}/api/v1/auth/login
 Content-Type: application/json
 
 {
-  "mobileNumber": "{{visitorMobile}}",
-  "password": "{{visitorPassword}}"
+  "email": "{{visitorEmail}}",
+  "password": "{{password}}"
 }
 
 ### Trip-plan endpoint without a token (expected 401)

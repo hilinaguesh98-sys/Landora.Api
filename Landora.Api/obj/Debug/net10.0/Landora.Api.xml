@@ -5,18 +5,18 @@
     </assembly>
     <members>
         <member name="M:Landora.Api.Controllers.AuthController.Register(Landora.Api.Models.RegisterRequest)">
-            <summary>Register a visitor account using an Ethiopian mobile number.</summary>
-            <param name="request">The mobile number and password for the new visitor account.</param>
+            <summary>Register a visitor account using an email address.</summary>
+            <param name="request">The email address and password for the new visitor account.</param>
             <response code="201">The account was created without returning its password or hash.</response>
-            <response code="400">The submitted mobile number or password is invalid.</response>
-            <response code="409">An account with that mobile number already exists.</response>
+            <response code="400">The submitted email address or password is invalid.</response>
+            <response code="409">An account with that email address already exists.</response>
         </member>
         <member name="M:Landora.Api.Controllers.AuthController.Login(Landora.Api.Models.LoginRequest)">
             <summary>Authenticate a user and issue a short-lived access token and opaque refresh token.</summary>
-            <param name="request">The user's Ethiopian mobile number and password.</param>
+            <param name="request">The user's email address and password.</param>
             <response code="200">Returns access and refresh tokens with their expiration times.</response>
-            <response code="400">The submitted mobile number or password is invalid.</response>
-            <response code="401">The mobile number or password is incorrect.</response>
+            <response code="400">The submitted email address or password is invalid.</response>
+            <response code="401">The email address or password is incorrect.</response>
         </member>
         <member name="M:Landora.Api.Controllers.DestinationsController.Search(Landora.Api.Models.DestinationQuery)">
             <summary>Search destinations using optional region, category, fee, and pagination filters.</summary>
@@ -90,13 +90,7 @@
         <member name="T:Landora.Api.Models.LoginRequest">
             <summary>Credentials for requesting access and refresh tokens.</summary>
         </member>
-        <member name="M:Landora.Api.Models.LoginRequest.#ctor(System.String,System.String)">
-            <summary>Credentials for requesting access and refresh tokens.</summary>
-        </member>
         <member name="T:Landora.Api.Models.RegisterRequest">
-            <summary>Information for registering a visitor account.</summary>
-        </member>
-        <member name="M:Landora.Api.Models.RegisterRequest.#ctor(System.String,System.String)">
             <summary>Information for registering a visitor account.</summary>
         </member>
         <member name="T:Landora.Api.Models.UserResponse">

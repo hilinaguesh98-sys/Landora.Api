@@ -32,7 +32,7 @@ public sealed class AuthService : IAuthService
         var user = new User
         {
             Id = Guid.NewGuid(),
-            MobileNumber = InMemoryUserStore.NormalizeMobileNumber(request.MobileNumber),
+            Email = InMemoryUserStore.NormalizeEmail(request.Email),
             PasswordHash = string.Empty,
             Role = UserRole.Visitor
         };
@@ -45,7 +45,7 @@ public sealed class AuthService : IAuthService
 
     public Result<AuthTokenResponse> Login(LoginRequest request)
     {
-        var user = _userStore.FindByMobileNumber(request.MobileNumber);
+        var user = _userStore.FindByEmail(request.Email);
         if (user is null)
         {
             return Result<AuthTokenResponse>.Failure(Error.InvalidCredentials);

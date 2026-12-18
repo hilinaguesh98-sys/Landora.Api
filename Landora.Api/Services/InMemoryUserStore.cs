@@ -8,69 +8,52 @@ public sealed class InMemoryUserStore : IUserStore
 {
     private readonly ConcurrentDictionary<string, User> _users = new(StringComparer.Ordinal);
 
-    public InMemoryUserStore(
-        IConfiguration configuration,
-        IPasswordHasher<User> passwordHasher)
+    public InMemoryUserStore(IPasswordHasher<User> passwordHasher)
     {
         SeedUser(
-            "0911111111",
+            "hana@gmail.com",
             UserRole.Visitor,
-            "SeedUsers:VisitorPassword",
-            configuration,
+            "1234",
             passwordHasher);
         SeedUser(
-            "0912222222",
+            "admin@gmail.com",
             UserRole.TourismEditor,
-            "SeedUsers:TourismEditorPassword",
-            configuration,
+            "1234",
             passwordHasher);
         SeedUser(
-            "0913333333",
+            "administrator@gmail.com",
             UserRole.Administrator,
-            "SeedUsers:AdministratorPassword",
-            configuration,
+            "1234",
             passwordHasher);
     }
 
-    public User? FindByMobileNumber(string mobileNumber) =>
-        _users.TryGetValue(NormalizeMobileNumber(mobileNumber), out var user) ? user : null;
+    public User? FindByEmail(string email) =>
+        _users.TryGetValue(NormalizeEmail(email), out var user) ? user : null;
 
     public bool TryAdd(User user) =>
-        _users.TryAdd(NormalizeMobileNumber(user.MobileNumber), user);
+        _users.TryAdd(NormalizeEmail(user.Email), user);
 
-    public static string NormalizeMobileNumber(string mobileNumber) =>
-        mobileNumber.StartsWith("09", StringComparison.Ordinal)
-            ? $"+2519{mobileNumber[2..]}"
-            : mobileNumber.StartsWith("07", StringComparison.Ordinal)
-                ? $"+2517{mobileNumber[2..]}"
-                : mobileNumber;
+    public static string NormalizeEmail(string email) =>
+        email.Trim().ToLowerInvariant();
 
     private void SeedUser(
-        string mobileNumber,
+        string email,
         UserRole role,
-        string passwordConfigurationKey,
-        IConfiguration configuration,
+        string password,
         IPasswordHasher<User> passwordHasher)
     {
-        var password = configuration[passwordConfigurationKey];
-        if (string.IsNullOrWhiteSpace(password))
-        {
-            throw new InvalidOperationException(
-                $"Missing local user secret '{passwordConfigurationKey}'. Set it with dotnet user-secrets.");
-        }
-
         var user = new User
         {
             Id = Guid.NewGuid(),
-            MobileNumber = NormalizeMobileNumber(mobileNumber),
+            Email = NormalizeEmail(email),
             PasswordHash = string.Empty,
             Role = role
         };
         user.PasswordHash = passwordHasher.HashPassword(user, password);
 
-        if (!_users.TryAdd(user.MobileNumber, user))
+        if (!_users.TryAdd(user.Email, user))
         {
-            throw new InvalidOperationException($"Seeded mobile number for role {role} is duplicated.");
+            throw new InvalidOperationException($"Seeded email for role {role} is duplicated.");
         }
     }
 }
