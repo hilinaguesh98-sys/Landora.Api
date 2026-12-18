@@ -1,5 +1,37 @@
 # Landora API route review
 
+## Authorization permission matrix
+
+| Endpoint | Anonymous | Visitor | TourismEditor | Administrator |
+|---|---:|---:|---:|---:|
+| `POST /api/v1/auth/register` | 201/409/400 | 201/409/400 | 201/409/400 | 201/409/400 |
+| `POST /api/v1/auth/login` | 200/401/400 | 200/401/400 | 200/401/400 | 200/401/400 |
+| `GET /api/v1/destinations` | 200 | 200 | 200 | 200 |
+| `GET /api/v1/destinations/{id}` | 200/404 | 200/404 | 200/404 | 200/404 |
+| `POST /api/v1/destinations` | 401 | 403 | 201 | 201 |
+| `PUT /api/v1/destinations/{id}` | 401 | 403 | 200/404 | 200/404 |
+| `POST /api/v1/trip-plans` | 401 | 201/400/404/409 | 201/400/404/409 | 201/400/404/409 |
+| `GET /api/v1/trip-plans/{id}` | 401 | 200 when owner; 403 for another visitor | 200 | 200 |
+| `GET /admin` | 401 | 401 | 401 | 401 |
+
+The fallback policy requires authentication for every endpoint that does not have `[AllowAnonymous]`. Public browse endpoints explicitly use `[AllowAnonymous]` on the destination search and details actions.
+
+## Authorization verification results
+
+| Test | Recorded response |
+|---|---:|
+| Public destination search without a token | `200 OK` |
+| Trip-plan read without a token | `401 Unauthorized` |
+| Visitor `hana@gmail.com` reads seeded own plan `1` | `200 OK` |
+| Hana reads Marie's seeded plan `2` | `403 Forbidden` |
+| Visitor `marie@gmail.com` reads seeded own plan `2` | `200 OK` |
+| Marie reads Hana's seeded plan `1` | `403 Forbidden` |
+| Visitor creates a destination | `403 Forbidden` |
+| Tourism editor creates a destination | `201 Created` |
+| Administrator creates a destination | `201 Created` |
+
+The two seeded visitor accounts are `hana@gmail.com` and `marie@gmail.com`, both with password `1234`. Seeded private trip plans `1` and `2` belong to Hana and Marie respectively.
+
 The API uses nouns for resources and HTTP methods for actions. The route table and error catalogue below are duplicated in the [API README](./Landora.Api/README.md).
 
 ## Route table

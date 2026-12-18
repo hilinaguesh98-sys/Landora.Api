@@ -6,21 +6,33 @@ namespace Landora.Api.Services;
 
 public sealed class InMemoryUserStore : IUserStore
 {
+    public static readonly Guid VisitorOneId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+    public static readonly Guid VisitorTwoId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+
     private readonly ConcurrentDictionary<string, User> _users = new(StringComparer.Ordinal);
 
     public InMemoryUserStore(IPasswordHasher<User> passwordHasher)
     {
         SeedUser(
+            VisitorOneId,
             "hana@gmail.com",
             UserRole.Visitor,
             "1234",
             passwordHasher);
         SeedUser(
+            VisitorTwoId,
+            "marie@gmail.com",
+            UserRole.Visitor,
+            "1234",
+            passwordHasher);
+        SeedUser(
+            Guid.Parse("33333333-3333-3333-3333-333333333333"),
             "admin@gmail.com",
             UserRole.TourismEditor,
             "1234",
             passwordHasher);
         SeedUser(
+            Guid.Parse("44444444-4444-4444-4444-444444444444"),
             "administrator@gmail.com",
             UserRole.Administrator,
             "1234",
@@ -37,6 +49,7 @@ public sealed class InMemoryUserStore : IUserStore
         email.Trim().ToLowerInvariant();
 
     private void SeedUser(
+        Guid id,
         string email,
         UserRole role,
         string password,
@@ -44,7 +57,7 @@ public sealed class InMemoryUserStore : IUserStore
     {
         var user = new User
         {
-            Id = Guid.NewGuid(),
+            Id = id,
             Email = NormalizeEmail(email),
             PasswordHash = string.Empty,
             Role = role

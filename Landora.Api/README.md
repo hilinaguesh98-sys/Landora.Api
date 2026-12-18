@@ -1,5 +1,27 @@
 # Landora API
 
+## Authorization
+
+| Endpoint | Anonymous | Visitor | TourismEditor | Administrator |
+|---|---:|---:|---:|---:|
+| Auth register/login | 201/200 or 400/401/409 | Same | Same | Same |
+| Destination search/details | 200/404 | 200/404 | 200/404 | 200/404 |
+| Destination create/update | 401 | 403 | 201/200/404 | 201/200/404 |
+| Trip-plan create | 401 | 201/400/404/409 | 201/400/404/409 | 201/400/404/409 |
+| Trip-plan read | 401 | Own: 200; other visitor: 403 | 200 | 200 |
+
+Live verification:
+
+- Public destination search: `200 OK`
+- Trip plan without a token: `401 Unauthorized`
+- Hana reads her plan `1`: `200 OK`
+- Hana reads Marie's plan `2`: `403 Forbidden`
+- Marie reads her plan `2`: `200 OK`
+- Marie reads Hana's plan `1`: `403 Forbidden`
+- Visitor creates a destination: `403 Forbidden`
+- Tourism editor creates a destination: `201 Created`
+- Administrator creates a destination: `201 Created`
+
 This project exposes destination search and trip-plan endpoints. See the [repository route review](../README.md) for the segment analysis and rationale.
 
 ## Route table

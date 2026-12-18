@@ -1,10 +1,12 @@
 using Landora.Api.Models;
 using Landora.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Landora.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/v1/destinations")]
 public sealed class DestinationsController : ControllerBase
 {
@@ -22,6 +24,7 @@ public sealed class DestinationsController : ControllerBase
     /// <response code="405">The HTTP method is not supported for this route.</response>
     /// <response code="500">An unexpected server error occurred.</response>
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(IReadOnlyList<DestinationDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
@@ -38,6 +41,7 @@ public sealed class DestinationsController : ControllerBase
     /// <response code="405">The HTTP method is not supported for this route.</response>
     /// <response code="500">An unexpected server error occurred.</response>
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(DestinationDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
@@ -45,6 +49,24 @@ public sealed class DestinationsController : ControllerBase
     public ActionResult<DestinationDto> GetOne(int id)
     {
         var destination = _destinationService.GetById(id);
+        return destination is null
+            ? ToProblem(Error.DestinationNotFound(id))
+            : Ok(destination);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "TourismEditor,Administrator")]
+    public ActionResult<DestinationDto> Create([FromBody] CreateDestinationRequest request)
+    {
+        var destination = _destinationService.Create(request);
+        return CreatedAtAction(nameof(GetOne), new { id = destination.Id }, destination);
+    }
+
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = "TourismEditor,Administrator")]
+    public ActionResult<DestinationDto> Update(int id, [FromBody] UpdateDestinationRequest request)
+    {
+        var destination = _destinationService.Update(id, request);
         return destination is null
             ? ToProblem(Error.DestinationNotFound(id))
             : Ok(destination);

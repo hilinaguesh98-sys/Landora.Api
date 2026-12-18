@@ -1,10 +1,12 @@
 using Landora.Api.Models;
 using Landora.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Landora.Api.Controllers;
 
 [ApiController]
+[AllowAnonymous]
 [Route("api/v1/auth")]
 public sealed class AuthController : ControllerBase
 {

@@ -17,9 +17,50 @@ public sealed class TripPlanService : ITripPlanService
     {
         _destinationService = destinationService;
         _logger = logger;
+        SeedTripPlan(
+            1,
+            InMemoryUserStore.VisitorOneId,
+            "Hana's Historic North",
+            [1, 2],
+            "0912345678");
+        SeedTripPlan(
+            2,
+            InMemoryUserStore.VisitorTwoId,
+            "Marie's Nature Tour",
+            [3, 4],
+            "0712345678");
     }
 
-    public Result<TripPlan> Create(CreateTripPlanRequest request)
+    private void SeedTripPlan(
+        int id,
+        Guid ownerId,
+        string name,
+        IReadOnlyList<int> destinationIds,
+        string visitorContact)
+    {
+        if (!TripPlans.TryAdd(id, new TripPlan
+            {
+                Id = id,
+                OwnerId = ownerId,
+                Name = name,
+                DestinationIds = destinationIds,
+                DurationDays = 5,
+                VisitorContact = visitorContact,
+                BudgetETB = 1000m,
+                Status = TripPlanStatus.Planned,
+                Notes = "Seeded private trip plan."
+            }))
+        {
+            return;
+        }
+
+        if (_nextId < id)
+        {
+            Interlocked.Exchange(ref _nextId, id);
+        }
+    }
+
+    public Result<TripPlan> Create(CreateTripPlanRequest request, Guid ownerId)
     {
         _logger.LogDebug(
             "Creating trip plan {TripPlanName} with {DestinationCount} destinations",
@@ -72,6 +113,7 @@ public sealed class TripPlanService : ITripPlanService
         var tripPlan = new TripPlan
         {
             Id = Interlocked.Increment(ref _nextId),
+            OwnerId = ownerId,
             Name = request.Name.Trim(),
             DestinationIds = request.DestinationIds.ToArray(),
             DurationDays = request.DurationDays,

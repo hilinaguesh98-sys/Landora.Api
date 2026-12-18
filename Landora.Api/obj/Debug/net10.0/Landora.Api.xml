@@ -61,6 +61,12 @@
         <member name="M:Landora.Api.Models.AuthTokenResponse.#ctor(System.String,System.String,System.DateTimeOffset,System.String,System.DateTimeOffset)">
             <summary>Access and refresh tokens issued after successful authentication.</summary>
         </member>
+        <member name="T:Landora.Api.Models.CreateDestinationRequest">
+            <summary>Information needed to create a destination.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.CreateDestinationRequest.#ctor(System.String,System.String,System.String,System.String,System.Nullable{System.Decimal},System.Boolean)">
+            <summary>Information needed to create a destination.</summary>
+        </member>
         <member name="T:Landora.Api.Models.CreateTripPlanRequest">
             <summary>Information needed to create a trip plan.</summary>
             <example>
@@ -92,6 +98,12 @@
         </member>
         <member name="T:Landora.Api.Models.RegisterRequest">
             <summary>Information for registering a visitor account.</summary>
+        </member>
+        <member name="T:Landora.Api.Models.UpdateDestinationRequest">
+            <summary>Information needed to update a destination.</summary>
+        </member>
+        <member name="M:Landora.Api.Models.UpdateDestinationRequest.#ctor(System.String,System.String,System.String,System.String,System.Nullable{System.Decimal},System.Boolean)">
+            <summary>Information needed to update a destination.</summary>
         </member>
         <member name="T:Landora.Api.Models.UserResponse">
             <summary>Public account fields returned by the authentication API.</summary>

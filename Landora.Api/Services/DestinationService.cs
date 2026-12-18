@@ -1,11 +1,12 @@
 using Landora.Api.Mappings;
 using Landora.Api.Models;
+using System.Collections.Concurrent;
 
 namespace Landora.Api.Services;
 
 public sealed class DestinationService : IDestinationService
 {
-    private static readonly IReadOnlyList<Destination> Destinations =
+    private static readonly Destination[] SeedDestinations =
     [
         new Destination
         {
@@ -118,9 +119,12 @@ public sealed class DestinationService : IDestinationService
         }
     ];
 
+    private static readonly ConcurrentDictionary<int, Destination> Destinations =
+        new(SeedDestinations.ToDictionary(destination => destination.Id));
+
     public IReadOnlyList<DestinationDto> Search(DestinationQuery query)
     {
-        IEnumerable<Destination> results = Destinations;
+        IEnumerable<Destination> results = Destinations.Values;
 
         var regions = query.Regions
             .Where(region => !string.IsNullOrWhiteSpace(region))
@@ -163,5 +167,43 @@ public sealed class DestinationService : IDestinationService
     }
 
     public DestinationDto? GetById(int id) =>
-        Destinations.FirstOrDefault(destination => destination.Id == id)?.ToDto();
+        Destinations.TryGetValue(id, out var destination) ? destination.ToDto() : null;
+
+    public DestinationDto Create(CreateDestinationRequest request)
+    {
+        var id = Destinations.Keys.DefaultIfEmpty(0).Max() + 1;
+        var destination = new Destination
+        {
+            Id = id,
+            Name = request.Name.Trim(),
+            Region = request.Region.Trim(),
+            Category = request.Category.Trim(),
+            Description = request.Description.Trim(),
+            EntryFeeETB = request.EntryFeeETB,
+            IsAvailable = request.IsAvailable
+        };
+        Destinations[id] = destination;
+        return destination.ToDto();
+    }
+
+    public DestinationDto? Update(int id, UpdateDestinationRequest request)
+    {
+        if (!Destinations.TryGetValue(id, out var existing))
+        {
+            return null;
+        }
+
+        var destination = new Destination
+        {
+            Id = id,
+            Name = request.Name.Trim(),
+            Region = request.Region.Trim(),
+            Category = request.Category.Trim(),
+            Description = request.Description.Trim(),
+            EntryFeeETB = request.EntryFeeETB,
+            IsAvailable = request.IsAvailable
+        };
+        Destinations[id] = destination;
+        return destination.ToDto();
+    }
 }

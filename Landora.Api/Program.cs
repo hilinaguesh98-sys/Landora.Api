@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Landora.Api.Authorization;
 using Landora.Api.Documentation;
 using Landora.Api.Filters;
 using Landora.Api.Middleware;
@@ -10,6 +11,7 @@ using Landora.Api.Models;
 using Landora.Api.Options;
 using Landora.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
@@ -74,7 +76,13 @@ builder.Services
             ValidAlgorithms = [SecurityAlgorithms.HmacSha256]
         };
     });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
+builder.Services.AddSingleton<IAuthorizationHandler, TripPlanOwnerHandler>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<IUserStore, InMemoryUserStore>();
 builder.Services.AddScoped<IAuthService, AuthService>();

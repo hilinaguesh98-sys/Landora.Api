@@ -1,4 +1,5 @@
 using Landora.Api.Mappings;
+using Landora.Api.Authorization;
 using Landora.Api.Models;
 using Landora.Api.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -12,10 +13,14 @@ namespace Landora.Api.Controllers;
 public sealed class TripPlansController : ControllerBase
 {
     private readonly ITripPlanService _tripPlanService;
+    private readonly IAuthorizationService _authorizationService;
 
-    public TripPlansController(ITripPlanService tripPlanService)
+    public TripPlansController(
+        ITripPlanService tripPlanService,
+        IAuthorizationService authorizationService)
     {
         _tripPlanService = tripPlanService;
+        _authorizationService = authorizationService;
     }
 
     /// <summary>Get one trip plan by its integer identifier.</summary>
@@ -31,12 +36,21 @@ public sealed class TripPlansController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public ActionResult<TripPlanDto> GetOne(int id)
+    public async Task<ActionResult<TripPlanDto>> GetOne(int id)
     {
         var tripPlan = _tripPlanService.GetById(id);
-        return tripPlan is null
-            ? ToProblem(Error.TripPlanNotFound(id))
-            : Ok(tripPlan);
+        if (tripPlan is null)
+        {
+            return ToProblem(Error.TripPlanNotFound(id));
+        }
+
+        var authorization = await _authorizationService.AuthorizeAsync(
+            User,
+            tripPlan,
+            new TripPlanOwnerRequirement());
+        return authorization.Succeeded
+            ? Ok(tripPlan)
+            : StatusCode(StatusCodes.Status403Forbidden);
     }
 
     /// <summary>Create a trip plan for the selected available destinations.</summary>
@@ -61,7 +75,13 @@ public sealed class TripPlansController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public ActionResult<TripPlanDto> Create(CreateTripPlanRequest request)
     {
-        var result = _tripPlanService.Create(request);
+        var subject = User.FindFirst("sub")?.Value;
+        if (!Guid.TryParse(subject, out var ownerId))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden);
+        }
+
+        var result = _tripPlanService.Create(request, ownerId);
         if (result.Error is { } error)
         {
             return ToProblem(error);

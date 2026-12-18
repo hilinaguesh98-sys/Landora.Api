@@ -11,6 +11,7 @@ public enum TripPlanStatus
 public sealed class TripPlan
 {
     public int Id { get; init; }
+    public required Guid OwnerId { get; init; }
     public required string Name { get; init; }
     public required IReadOnlyList<int> DestinationIds { get; init; }
     public int DurationDays { get; init; }

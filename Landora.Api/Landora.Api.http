@@ -2,6 +2,7 @@
 @visitorEmail = hana@gmail.com
 @newVisitorEmail = newvisitor@gmail.com
 @password = 1234
+@visitorTwoEmail = marie@gmail.com
 
 ### Register a visitor
 POST {{Landora.Api_HostAddress}}/api/v1/auth/register
@@ -18,6 +19,15 @@ Content-Type: application/json
 
 {
   "email": "{{visitorEmail}}",
+  "password": "{{password}}"
+}
+
+### Log in as the second seeded visitor
+POST {{Landora.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{visitorTwoEmail}}",
   "password": "{{password}}"
 }
 
