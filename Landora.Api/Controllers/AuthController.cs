@@ -39,7 +39,7 @@ public sealed class AuthController : ControllerBase
 
         var user = result.Value
             ?? throw new InvalidOperationException("A successful registration result must contain a user.");
-        var response = new UserResponse(user.Id, user.Email, user.Role);
+        var response = new UserResponse(user.Id, user.Name, user.Email, user.Role);
 
         return StatusCode(StatusCodes.Status201Created, response);
     }

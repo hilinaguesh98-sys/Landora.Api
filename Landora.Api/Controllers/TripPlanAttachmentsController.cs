@@ -43,7 +43,7 @@ public sealed class TripPlanAttachmentsController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FileUploadResponse>> Upload(
         int tripPlanId,
-        [FromForm] IFormFile? file,
+        IFormFile? file,
         CancellationToken cancellationToken)
     {
         Response.Headers["Cache-Control"] = "private, no-store";

@@ -1,0 +1,10 @@
+Hello {{Visitor}},
+
+Your trip plan has been confirmed.
+
+Destination: {{Destination}}
+Reference: {{Reference}}
+Trip date: {{TripDate}} (East Africa Time)
+Budget: {{Budget}}
+
+Thank you for travelling with Landora.

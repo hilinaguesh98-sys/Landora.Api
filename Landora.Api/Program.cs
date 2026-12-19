@@ -8,6 +8,7 @@ using Landora.Api.Documentation;
 using Landora.Api.Filters;
 using Landora.Api.Middleware;
 using Landora.Api.Models;
+using Landora.Api.Notifications;
 using Landora.Api.Options;
 using Landora.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -89,6 +90,16 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDestinationService, DestinationService>();
 builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
 builder.Services.AddScoped<ITripPlanService, TripPlanService>();
+builder.Services.AddSingleton<ITripPlanCreatedHandler, TripPlanCreatedEmailHandler>();
+builder.Services.AddSingleton<ITripPlanEventPublisher, TripPlanEventPublisher>();
+builder.Services.AddSingleton<IEmailSender>(serviceProvider =>
+{
+    var environment = serviceProvider.GetRequiredService<IWebHostEnvironment>();
+    var logger = serviceProvider.GetRequiredService<ILogger<FileEmailSender>>();
+    return new FileEmailSender(
+        Path.Combine(environment.ContentRootPath, "outbox"),
+        logger);
+});
 
 var app = builder.Build();
 _ = app.Services.GetRequiredService<IUserStore>();

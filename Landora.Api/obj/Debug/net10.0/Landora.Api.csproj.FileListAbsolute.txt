@@ -67,3 +67,5 @@ C:\Users\User\AppData\Local\Temp\Landora.Api.Build\Landora.Api.runtimeconfig.jso
 C:\Users\User\AppData\Local\Temp\Landora.Api.Build\Landora.Api.dll
 C:\Users\User\AppData\Local\Temp\Landora.Api.Build\Landora.Api.pdb
 C:\Users\User\AppData\Local\Temp\Landora.Api.Build\Landora.Api.xml
+C:\Users\User\Desktop\Landora\Landora.Api\bin\Debug\net10.0\Templates\trip-plan-confirmed.html
+C:\Users\User\Desktop\Landora\Landora.Api\bin\Debug\net10.0\Templates\trip-plan-confirmed.txt

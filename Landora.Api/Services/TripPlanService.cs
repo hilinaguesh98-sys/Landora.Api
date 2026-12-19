@@ -1,6 +1,8 @@
 using System.Collections.Concurrent;
 using Landora.Api.Mappings;
 using Landora.Api.Models;
+using Landora.Api.Notifications;
+using Landora.Api.Services;
 
 namespace Landora.Api.Services;
 
@@ -9,13 +11,19 @@ public sealed class TripPlanService : ITripPlanService
     private static readonly ConcurrentDictionary<int, TripPlan> TripPlans = new();
     private static int _nextId;
     private readonly IDestinationService _destinationService;
+    private readonly IUserStore _userStore;
+    private readonly ITripPlanEventPublisher _eventPublisher;
     private readonly ILogger<TripPlanService> _logger;
 
     public TripPlanService(
         IDestinationService destinationService,
+        IUserStore userStore,
+        ITripPlanEventPublisher eventPublisher,
         ILogger<TripPlanService> logger)
     {
         _destinationService = destinationService;
+        _userStore = userStore;
+        _eventPublisher = eventPublisher;
         _logger = logger;
         SeedTripPlan(
             1,
@@ -124,6 +132,15 @@ public sealed class TripPlanService : ITripPlanService
         };
 
         TripPlans[tripPlan.Id] = tripPlan;
+        var visitor = _userStore.FindById(ownerId);
+        _eventPublisher.PublishAsync(new TripPlanCreated(
+            tripPlan.Id,
+            ownerId,
+            visitor?.Name ?? "Landora Visitor",
+            visitor?.Email ?? "visitor@landora.local",
+            destinations.Select(destination => destination.Name).ToArray(),
+            tripPlan.BudgetETB,
+            DateTimeOffset.UtcNow)).GetAwaiter().GetResult();
         _logger.LogInformation(
             "Created trip plan {TripPlanId} with {DestinationCount} destinations",
             tripPlan.Id,

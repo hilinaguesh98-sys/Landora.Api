@@ -42,6 +42,9 @@ public sealed class InMemoryUserStore : IUserStore
     public User? FindByEmail(string email) =>
         _users.TryGetValue(NormalizeEmail(email), out var user) ? user : null;
 
+    public User? FindById(Guid id) =>
+        _users.Values.FirstOrDefault(user => user.Id == id);
+
     public bool TryAdd(User user) =>
         _users.TryAdd(NormalizeEmail(user.Email), user);
 
@@ -58,6 +61,11 @@ public sealed class InMemoryUserStore : IUserStore
         var user = new User
         {
             Id = id,
+            Name = id == VisitorOneId
+                ? "<b>Hana</b>"
+                : id == VisitorTwoId
+                    ? "Marie"
+                    : email.Split('@')[0],
             Email = NormalizeEmail(email),
             PasswordHash = string.Empty,
             Role = role

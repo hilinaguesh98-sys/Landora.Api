@@ -32,6 +32,7 @@ public sealed class AuthService : IAuthService
         var user = new User
         {
             Id = Guid.NewGuid(),
+            Name = request.Email.Split('@')[0],
             Email = InMemoryUserStore.NormalizeEmail(request.Email),
             PasswordHash = string.Empty,
             Role = UserRole.Visitor

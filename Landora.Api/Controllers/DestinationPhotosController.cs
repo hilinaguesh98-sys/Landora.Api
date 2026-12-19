@@ -40,7 +40,7 @@ public sealed class DestinationPhotosController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FileUploadResponse>> Upload(
         int destinationId,
-        [FromForm] IFormFile? file,
+        IFormFile? file,
         CancellationToken cancellationToken)
     {
         var destination = _destinationService.GetById(destinationId);

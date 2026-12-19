@@ -1,5 +1,13 @@
 # Landora API
 
+## Notification matrix
+
+| Event | Raised when | Recipient | Template | Delivery |
+|---|---|---|---|---|
+| `TripPlanCreated` | A visitor successfully creates a trip plan | The authenticated visitor's seeded or registered account email | `trip-plan-confirmed` (HTML and plain text) | `.eml` file written to the gitignored `outbox/` directory |
+
+The trip-plan service publishes `TripPlanCreated`; `TripPlanCreatedEmailHandler` performs rendering and email delivery outside the service. The HTML and plain-text templates use the visitor, destination, reference, trip date, and budget placeholders. Values are HTML-encoded for HTML output, Addis Ababa time is UTC+3, and budgets use ETB with two decimal places.
+
 ## Authorization
 
 | Endpoint | Anonymous | Visitor | TourismEditor | Administrator |

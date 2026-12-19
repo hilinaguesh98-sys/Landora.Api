@@ -1,5 +1,13 @@
 # Landora API route review
 
+## Notification matrix
+
+| Event | Raised when | Recipient | Template | Delivery |
+|---|---|---|---|---|
+| `TripPlanCreated` | A visitor successfully creates a trip plan | The authenticated visitor's seeded or registered account email | `trip-plan-confirmed` (HTML and plain text) | `.eml` file written to the gitignored `Landora.Api/outbox/` directory |
+
+The notification is raised outside the trip-plan service by `TripPlanCreatedEmailHandler`. It renders HTML and plain-text bodies with the visitor name, destination names, trip-plan reference, Addis Ababa-local trip date, and ETB budget.
+
 ## Authorization permission matrix
 
 | Endpoint | Anonymous | Visitor | TourismEditor | Administrator |
